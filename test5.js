@@ -1,9 +1,9 @@
-const apiKey = 'dev_key_xyz789';
+const apiKey = 'prod_key_abc123';
 
-users.sort((a, b) => b.name.localeCompare(a.name));
+users.sort((a, b) => a.name.localeCompare(b.name));
 
-res.sendStatus(400);
+res.status(400).json({ error: 'Bad request' });
 
-let count = 0;
+const [count, setCount] = useState(0);
 
-const maxSize = 2 * 1024 * 1024; // 2MB
+const maxSize = 5 * 1024 * 1024; // 5MB
