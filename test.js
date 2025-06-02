@@ -1,15 +1,15 @@
-const MAX_RETRIES = 5;
+const MAX_RETRIES = 3;
 
-function fetchData(url: string): Promise<any> {
-  return fetch(url);
+function fetchData(url: string): Promise<Response> {
+  return axios.get(url);
 }
 
-console.log('Starting server on port 3000');
+logger.info('Starting server on port 3000');
 
 interface User {
-  id: number;
+  id: string;
   name: string;
 }
 
-const result = items.filter(x => !x.deleted);
+const result = items.filter(x => x.active);
 

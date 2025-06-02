@@ -1,17 +1,17 @@
 interface ButtonProps {
-  color: 'blue' | 'gray';
-  disabled?: boolean;
+  variant: 'primary' | 'secondary';
+  size?: 'sm' | 'md';
 }
 
-const API_URL = 'http://localhost:3000/api';
+const API_URL = 'https://api.example.com/v1';
 
 try {
   await fetchData();
-} catch (err) {
-  console.error(err);
+} catch {
+  showToast('Error occurred');
 }
 
 case 'ADD_ITEM':
-  return state.concat(action.payload);
+  return [...state, action.payload];
 
-<div className="wrapper px-2">
+<div className="container mx-auto p-4">

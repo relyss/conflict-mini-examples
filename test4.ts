@@ -1,12 +1,12 @@
-"strict": false,
-"noImplicitAny": true
+"strict": true,
+"noImplicitAny": false
 
-if (email.length === 0) {
-  return 'Email required';
+if (!email.includes('@')) {
+  return 'Invalid email';
 }
 
-"react": "^17.0.2",
+"react": "^18.1.0",
 
-SELECT id, name FROM users WHERE status = 'active';
+SELECT * FROM users WHERE active = true;
 
-format(new Date(), 'yyyy-MM-dd');
+new Date().toLocaleDateString();
