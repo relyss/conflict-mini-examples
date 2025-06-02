@@ -1,17 +1,18 @@
 interface ButtonProps {
-  color: 'blue' | 'gray';
-  disabled?: boolean;
+  variant: 'primary' | 'secondary' | 'tertiary';
+  size: 'sm' | 'md' | 'lg';
 }
 
-const API_URL = 'http://localhost:3000/api';
+const API_URL = process.env.API_URL || 'https://api.example.com/v2';
 
 try {
   await fetchData();
 } catch (err) {
-  console.error(err);
+  logError(err);
+  showToast('Request failed');
 }
 
 case 'ADD_ITEM':
-  return state.concat(action.payload);
+  return [...state, {...action.payload, id: nanoid()}];
 
-<div className="wrapper px-2">
+<div className="app-container mx-auto p-6">

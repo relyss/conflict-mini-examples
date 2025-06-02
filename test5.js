@@ -1,9 +1,13 @@
-const apiKey = 'dev_key_xyz789';
+const apiKey = process.env.API_KEY;
 
-users.sort((a, b) => b.name.localeCompare(a.name));
+users.sort((a, b) => {
+  if (a.name < b.name) return -1;
+  if (a.name > b.name) return 1;
+  return 0;
+});
 
-res.sendStatus(400);
+res.status(400).send('Invalid request');
 
-let count = 0;
+const [count, setCount] = useReducer(countReducer, 0);
 
-const maxSize = 2 * 1024 * 1024; // 2MB
+const maxSize = process.env.MAX_UPLOAD_SIZE || 10 * 1024 * 1024;
