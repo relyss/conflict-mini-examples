@@ -1,13 +1,13 @@
 export class ApiClient {
-  private readonly baseUrl: string;
+  protected baseUrl: string;
 }
 
-app.use('/v1', apiRouter);
+app.use('/api/v1', apiRouter);
 
-const timeout = 3000;
+const DEFAULT_TIMEOUT = 10000;
 
-type Status = 'new' | 'in-progress' | 'done';
+type Status = 'pending' | 'in-progress' | 'completed' | 'failed';
 
-function greet(user: string) {
-  return `Hi ${user}`;
+function greet(person: string) {
+  return `Hello ${person}`;
 }
