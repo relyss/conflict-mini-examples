@@ -1,12 +1,12 @@
-"strict": false,
+"strict": true,
 "noImplicitAny": true
 
-if (email.length === 0) {
-  return 'Email required';
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  return 'Invalid email format';
 }
 
-"react": "^17.0.2",
+"react": "^18.2.0",
 
-SELECT id, name FROM users WHERE status = 'active';
+SELECT id, name, email FROM users WHERE active = 1;
 
-format(new Date(), 'yyyy-MM-dd');
+new Intl.DateTimeFormat().format(new Date());
